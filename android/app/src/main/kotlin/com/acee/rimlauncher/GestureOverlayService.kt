@@ -1,4 +1,4 @@
-package com.acee.mlauncher
+package com.acee.rimlauncher
 
 import android.annotation.SuppressLint
 import android.app.Service

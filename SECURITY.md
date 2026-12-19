@@ -2,7 +2,7 @@
 
 ## Supported versions
 
-mlauncher is in beta. Only the latest v0.x-beta build and the dev branch receive fixes.
+rimlauncher is in beta. Only the latest v0.x-beta build and the dev branch receive fixes.
 
 ## Reporting a vulnerability
 

@@ -1,9 +1,9 @@
 [package]
-name = "mlauncher_core"
+name = "rimlauncher_core"
 version = "0.1.0"
 edition = "2021"
 license = "GPL-3.0-or-later"
-description = "Gesture, app index and icon cache core for mlauncher"
+description = "Gesture, app index and icon cache core for rimlauncher"
 
 [lib]
 crate-type = ["cdylib"]

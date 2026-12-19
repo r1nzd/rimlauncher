@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mlauncher/main.dart';
-import 'package:mlauncher/permissions_bridge.dart';
+import 'package:rimlauncher/main.dart';
+import 'package:rimlauncher/permissions_bridge.dart';
 
 class FakeBridge extends PermissionsBridge {
   @override
@@ -15,7 +15,7 @@ class FakeBridge extends PermissionsBridge {
 
 void main() {
   testWidgets('shows three onboarding steps', (WidgetTester tester) async {
-    await tester.pumpWidget(MLauncherApp(coreVersion: 1, bridge: FakeBridge()));
+    await tester.pumpWidget(RimLauncherApp(coreVersion: 1, bridge: FakeBridge()));
     await tester.pumpAndSettle();
     expect(find.text('Display over other apps'), findsOneWidget);
     expect(find.text('Accessibility service'), findsOneWidget);

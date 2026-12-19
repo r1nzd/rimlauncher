@@ -27,12 +27,12 @@ static GESTURE: Mutex<Gesture> = Mutex::new(Gesture {
 });
 
 #[no_mangle]
-pub extern "C" fn mlauncher_core_version() -> u32 {
+pub extern "C" fn rimlauncher_core_version() -> u32 {
     1
 }
 
 #[no_mangle]
-pub extern "system" fn Java_com_acee_mlauncher_NativeCore_onTouch(
+pub extern "system" fn Java_com_acee_rimlauncher_NativeCore_onTouch(
     _env: JNIEnv,
     _class: JClass,
     edge: jint,

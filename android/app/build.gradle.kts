@@ -4,7 +4,7 @@ plugins {
 }
 
 android {
-    namespace = "com.acee.mlauncher"
+    namespace = "com.acee.rimlauncher"
     compileSdk = 36
     ndkVersion = "27.3.13750724"
 
@@ -14,7 +14,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.acee.mlauncher"
+        applicationId = "com.acee.rimlauncher"
         minSdk = 26
         targetSdk = 36
         versionCode = flutter.versionCode

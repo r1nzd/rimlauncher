@@ -6,15 +6,15 @@ import 'permissions_bridge.dart';
 
 void main() {
   runApp(
-    MLauncherApp(
+    RimLauncherApp(
       coreVersion: CoreBridge.open().version,
       bridge: PermissionsBridge(),
     ),
   );
 }
 
-class MLauncherApp extends StatelessWidget {
-  const MLauncherApp({
+class RimLauncherApp extends StatelessWidget {
+  const RimLauncherApp({
     super.key,
     required this.coreVersion,
     required this.bridge,
@@ -26,7 +26,7 @@ class MLauncherApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'mlauncher core v$coreVersion',
+      title: 'rimlauncher core v$coreVersion',
       theme: ThemeData(
         useMaterial3: true,
         colorSchemeSeed: Colors.deepPurple,

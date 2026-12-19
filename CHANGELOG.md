@@ -16,9 +16,9 @@ All notable changes to this project are documented in this file.
 
 ### Added
 
-- Flutter project with application ID com.acee.mlauncher, minSdk 26, targetSdk 36 and arm64-v8a only.
-- Rust crate mlauncher_core built as a cdylib, with a version function exposed over FFI.
-- Dart FFI bridge that loads libmlauncher_core.so.
+- Flutter project with application ID com.acee.rimlauncher, minSdk 26, targetSdk 36 and arm64-v8a only.
+- Rust crate rimlauncher_core built as a cdylib, with a version function exposed over FFI.
+- Dart FFI bridge that loads librimlauncher_core.so.
 - Launcher intents HOME and DEFAULT, plus overlay, package query, vibrate and battery optimization permissions.
 - Permissions bridge between Kotlin and Dart.
 - Onboarding screen with Overlay, Accessibility and Autostart and battery steps.

@@ -6,12 +6,12 @@ Status: beta. Every version below v1.0.0 is a pre-release.
 
 ## Warning
 
-mlauncher is unstable beta software. It uses an overlay and an accessibility service that can interfere with system navigation, and it may crash or behave unexpectedly. Use it at your own risk. The authors give no warranty and accept no responsibility for any damage, data loss or other problems caused by its use.
+rimlauncher is unstable beta software. It uses an overlay and an accessibility service that can interfere with system navigation, and it may crash or behave unexpectedly. Use it at your own risk. The authors give no warranty and accept no responsibility for any damage, data loss or other problems caused by its use.
 
 ## Architecture
 
 - Flutter and Dart: home screen, app drawer, onboarding, settings, state.
-- Rust (mlauncher_core): gesture state machine, app index, icon cache, configuration schema.
+- Rust (rimlauncher_core): gesture state machine, app index, icon cache, configuration schema.
 - Kotlin: only the Android SDK APIs that cannot be reached otherwise.
 
 ## Build

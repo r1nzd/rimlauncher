@@ -6,9 +6,9 @@ class CoreBridge {
   final int Function() _version;
 
   factory CoreBridge.open() {
-    final library = DynamicLibrary.open('libmlauncher_core.so');
+    final library = DynamicLibrary.open('librimlauncher_core.so');
     final version = library.lookupFunction<Uint32 Function(), int Function()>(
-      'mlauncher_core_version',
+      'rimlauncher_core_version',
     );
     return CoreBridge._(version);
   }

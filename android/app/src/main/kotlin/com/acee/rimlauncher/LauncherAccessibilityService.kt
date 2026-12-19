@@ -1,4 +1,4 @@
-package com.acee.mlauncher
+package com.acee.rimlauncher
 
 import android.accessibilityservice.AccessibilityService
 import android.view.accessibility.AccessibilityEvent

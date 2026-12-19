@@ -1,7 +1,7 @@
 import 'package:flutter/services.dart';
 
 class PermissionsBridge {
-  static const MethodChannel _channel = MethodChannel('mlauncher/permissions');
+  static const MethodChannel _channel = MethodChannel('rimlauncher/permissions');
 
   Future<bool> isOverlayGranted() async =>
       await _channel.invokeMethod<bool>('isOverlayGranted') ?? false;

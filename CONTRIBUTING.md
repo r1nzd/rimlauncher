@@ -1,6 +1,6 @@
 # Contributing
 
-Thank you for helping with mlauncher. The project is licensed under GPLv3, and every contribution is accepted under the same license.
+Thank you for helping with rimlauncher. The project is licensed under GPLv3, and every contribution is accepted under the same license.
 
 ## Branches
 

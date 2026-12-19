@@ -1,8 +1,8 @@
-package com.acee.mlauncher
+package com.acee.rimlauncher
 
 object NativeCore {
     init {
-        System.loadLibrary("mlauncher_core")
+        System.loadLibrary("rimlauncher_core")
     }
 
     @JvmStatic
