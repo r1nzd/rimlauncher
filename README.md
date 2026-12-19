@@ -1,17 +1,21 @@
 # mlauncher
 
-A new Flutter project.
+An open-source Android launcher with a system-wide edge gesture layer, built with Flutter, Rust and a thin Kotlin shell.
 
-## Getting Started
+Status: beta. Every version below v1.0.0 is a pre-release.
 
-This project is a starting point for a Flutter application.
+## Architecture
 
-A few resources to get you started if this is your first Flutter project:
+- Flutter and Dart: home screen, app drawer, onboarding, settings, state.
+- Rust (mlauncher_core): gesture state machine, app index, icon cache, configuration schema.
+- Kotlin: only the Android SDK APIs that cannot be reached otherwise.
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+## Build
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+Requirements: Flutter stable, Rust with the aarch64-linux-android target, cargo-ndk, Android SDK 36 and NDK 27.
+
+Build the Rust core with cargo ndk -t arm64-v8a -o android/app/src/main/jniLibs build --release inside the rust directory, then run flutter build apk from the repository root.
+
+## License
+
+GPLv3. See LICENSE. Google Sans Flex and Material Symbols remain under their original licenses.
