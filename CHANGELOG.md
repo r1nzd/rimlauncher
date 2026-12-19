@@ -2,6 +2,16 @@
 
 All notable changes to this project are documented in this file.
 
+## [Unreleased] - v0.2-beta
+
+### Added
+
+- LauncherAccessibilityService performing global Back, Home and Recents actions.
+- GestureOverlayService with three thin touch regions on the left, right and bottom edges.
+- Rust gesture resolver reached through JNI: horizontal swipes from the side edges send Back, an upward swipe from the bottom sends Home, and an upward swipe held for 300 ms sends Recents.
+- Haptic feedback when a gesture is recognized.
+- The overlay starts automatically when the overlay permission is granted.
+
 ## [Unreleased] - v0.1-beta
 
 ### Added
@@ -14,7 +24,3 @@ All notable changes to this project are documented in this file.
 - Onboarding screen with Overlay, Accessibility and Autostart and battery steps.
 - Comment scanning script and GitHub Actions workflow.
 - GPLv3 license, README, CONTRIBUTING and SECURITY documents.
-
-### Known limitations
-
-- The accessibility service is not implemented yet, so the Accessibility onboarding step cannot be granted until v0.2-beta.
