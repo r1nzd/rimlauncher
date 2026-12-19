@@ -1,4 +1,4 @@
-# mlauncher
+# rimlauncher
 
 An open-source Android launcher with a system-wide edge gesture layer, built with Flutter, Rust and a thin Kotlin shell.
 
