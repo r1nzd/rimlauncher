@@ -1,0 +1,26 @@
+name: ci
+
+on:
+  push:
+    branches: [dev, main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Scan comments
+        run: bash tools/check_comments.sh
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+      - name: Flutter test
+        run: flutter pub get && flutter test
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-linux-android
+      - name: Install cargo-ndk
+        run: cargo install cargo-ndk
+      - name: Build Rust core
+        run: cd rust && cargo ndk -t arm64-v8a build --release
