@@ -30,6 +30,9 @@
             </intent-filter>
         </activity>
         <service
+            android:name=".GestureOverlayService"
+            android:exported="false" />
+        <service
             android:name=".LauncherAccessibilityService"
             android:exported="false"
             android:label="mlauncher"
