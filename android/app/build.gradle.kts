@@ -20,7 +20,7 @@ android {
         versionCode = flutter.versionCode
         versionName = flutter.versionName
         ndk {
-            abiFilters += listOf("arm64-v8a")
+            abiFilters += listOf(providers.gradleProperty("abi").getOrElse("arm64-v8a"))
         }
     }
 
