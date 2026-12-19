@@ -4,6 +4,10 @@ An open-source Android launcher with a system-wide edge gesture layer, built wit
 
 Status: beta. Every version below v1.0.0 is a pre-release.
 
+## Warning
+
+mlauncher is unstable beta software. It uses an overlay and an accessibility service that can interfere with system navigation, and it may crash or behave unexpectedly. Use it at your own risk. The authors give no warranty and accept no responsibility for any damage, data loss or other problems caused by its use.
+
 ## Architecture
 
 - Flutter and Dart: home screen, app drawer, onboarding, settings, state.
