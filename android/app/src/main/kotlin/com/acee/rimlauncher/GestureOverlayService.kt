@@ -34,7 +34,7 @@ class GestureOverlayService : Service() {
 
     @SuppressLint("ClickableViewAccessibility")
     private fun add(edge: Int, width: Int, height: Int, gravity: Int) {
-        val view = View(this)
+        val view = EdgeIndicatorView(this, edge)
         view.setOnTouchListener { v, event ->
             val result = NativeCore.onTouch(edge, event.actionMasked, event.rawX, event.rawY, event.eventTime)
             if (result != 0) {

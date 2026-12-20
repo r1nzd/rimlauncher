@@ -2,7 +2,15 @@
 
 All notable changes to this project are documented in this file.
 
-## [Unreleased] - v0.2-beta
+## [Unreleased] - v0.3-beta
+
+### Added
+
+- Rust gesture resolver reports swipe progress and a one-time threshold flag.
+- Haptic feedback at the swipe threshold instead of on release.
+- EdgeIndicatorView drawing a pill that grows with swipe progress, using Dynamic Color on Android 12 and later.
+
+## v0.2-beta
 
 ### Added
 
