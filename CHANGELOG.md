@@ -22,5 +22,5 @@ All notable changes to this project are documented in this file.
 - Launcher intents HOME and DEFAULT, plus overlay, package query, vibrate and battery optimization permissions.
 - Permissions bridge between Kotlin and Dart.
 - Onboarding screen with Overlay, Accessibility and Autostart and battery steps.
-- Comment scanning script and GitHub Actions workflow.
+- GitHub Actions workflow.
 - GPLv3 license, README, CONTRIBUTING and SECURITY documents.
