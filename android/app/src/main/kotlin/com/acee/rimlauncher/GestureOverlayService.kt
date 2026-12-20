@@ -6,6 +6,7 @@ import android.content.Intent
 import android.graphics.PixelFormat
 import android.os.Build
 import android.os.IBinder
+import android.provider.Settings
 import android.view.Gravity
 import android.view.HapticFeedbackConstants
 import android.view.MotionEvent
@@ -51,15 +52,18 @@ class GestureOverlayService : Service() {
             }
             true
         }
+        val edgeToEdge = Settings.Secure.getInt(contentResolver, "navigation_mode", 2) != 0
+        var flags = WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS
+        if (edgeToEdge) flags = flags or WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN
         val params = WindowManager.LayoutParams(
             width,
             height,
             WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
-            WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS or WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN,
+            flags,
             PixelFormat.TRANSLUCENT,
         )
         params.gravity = gravity
-        if (Build.VERSION.SDK_INT >= 30) {
+        if (edgeToEdge && Build.VERSION.SDK_INT >= 30) {
             params.fitInsetsTypes = 0
         }
         windowManager.addView(view, params)
