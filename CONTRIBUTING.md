@@ -10,7 +10,6 @@ Thank you for helping with rimlauncher. The project is licensed under GPLv3, and
 
 ## Rules
 
-- No comments in any file. Run bash tools/check_comments.sh before opening a pull request.
 - No shell or ADB commands embedded in source code.
 - Never commit keystores, personal paths or cached device artifacts.
 - Keep UI, state and settings in Flutter and Dart.
