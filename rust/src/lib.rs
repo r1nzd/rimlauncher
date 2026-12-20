@@ -8,6 +8,7 @@ const HOLD_MILLIS: i64 = 300;
 
 const ACTION_DOWN: jint = 0;
 const ACTION_UP: jint = 1;
+const ACTION_MOVE: jint = 2;
 
 const RESULT_NONE: jint = 0;
 const RESULT_BACK: jint = 1;
@@ -18,17 +19,33 @@ struct Gesture {
     start_x: f32,
     start_y: f32,
     start_time: i64,
+    crossed: bool,
 }
 
 static GESTURE: Mutex<Gesture> = Mutex::new(Gesture {
     start_x: 0.0,
     start_y: 0.0,
     start_time: 0,
+    crossed: false,
 });
+
+fn axis(edge: jint, dx: f32, dy: f32) -> f32 {
+    match edge {
+        0 => dx,
+        1 => -dx,
+        2 => -dy,
+        _ => 0.0,
+    }
+}
+
+fn pack(result: jint, progress: f32, crossed: bool) -> jint {
+    let percent = (progress * 100.0) as jint;
+    result | (percent << 8) | ((crossed as jint) << 16)
+}
 
 #[no_mangle]
 pub extern "C" fn rimlauncher_core_version() -> u32 {
-    1
+    2
 }
 
 #[no_mangle]
@@ -49,23 +66,27 @@ pub extern "system" fn Java_com_acee_rimlauncher_NativeCore_onTouch(
         gesture.start_x = x;
         gesture.start_y = y;
         gesture.start_time = time;
+        gesture.crossed = false;
         return RESULT_NONE;
     }
-    if action != ACTION_UP {
-        return RESULT_NONE;
-    }
-    let dx = x - gesture.start_x;
-    let dy = y - gesture.start_y;
-    match edge {
-        0 if dx > SWIPE_THRESHOLD => RESULT_BACK,
-        1 if -dx > SWIPE_THRESHOLD => RESULT_BACK,
-        2 if -dy > SWIPE_THRESHOLD => {
-            if time - gesture.start_time >= HOLD_MILLIS {
-                RESULT_RECENTS
-            } else {
-                RESULT_HOME
-            }
+    let travel = axis(edge, x - gesture.start_x, y - gesture.start_y);
+    let progress = (travel / SWIPE_THRESHOLD).clamp(0.0, 1.0);
+    if action == ACTION_MOVE {
+        let newly_crossed = progress >= 1.0 && !gesture.crossed;
+        if newly_crossed {
+            gesture.crossed = true;
         }
-        _ => RESULT_NONE,
+        return pack(RESULT_NONE, progress, newly_crossed);
     }
+    gesture.crossed = false;
+    if action != ACTION_UP || progress < 1.0 {
+        return RESULT_NONE;
+    }
+    let result = match edge {
+        0 | 1 => RESULT_BACK,
+        2 if time - gesture.start_time >= HOLD_MILLIS => RESULT_RECENTS,
+        2 => RESULT_HOME,
+        _ => RESULT_NONE,
+    };
+    pack(result, progress, false)
 }

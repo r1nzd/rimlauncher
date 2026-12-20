@@ -36,10 +36,14 @@ class GestureOverlayService : Service() {
     private fun add(edge: Int, width: Int, height: Int, gravity: Int) {
         val view = EdgeIndicatorView(this, edge)
         view.setOnTouchListener { v, event ->
-            val result = NativeCore.onTouch(edge, event.actionMasked, event.rawX, event.rawY, event.eventTime)
-            if (result != 0) {
+            val packed = NativeCore.onTouch(edge, event.actionMasked, event.rawX, event.rawY, event.eventTime)
+            val moving = event.actionMasked == MotionEvent.ACTION_MOVE
+            view.setProgress(if (moving) ((packed shr 8) and 0xFF) / 100f else 0f)
+            if ((packed shr 16) and 1 == 1) {
                 v.performHapticFeedback(HapticFeedbackConstants.CONTEXT_CLICK)
-                when (result) {
+            }
+            if (event.actionMasked == MotionEvent.ACTION_UP) {
+                when (packed and 0xFF) {
                     1 -> LauncherAccessibilityService.back()
                     2 -> LauncherAccessibilityService.home()
                     3 -> LauncherAccessibilityService.recents()
